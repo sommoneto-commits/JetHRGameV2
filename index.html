@@ -1,0 +1,293 @@
+<!-- Come eseguire: apri questo file (index.html) in un browser moderno. -->
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KILL BUREAUCRACY | Jet HR</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Barra superiore">
+      <div class="topbar__brand">
+        <span class="logo">JET HR</span>
+        <span class="tag">KILL BUREAUCRACY</span>
+      </div>
+      <div class="topbar__status">
+        <button class="ghost-button" id="editProfileBtn" type="button" aria-label="Modifica nome giocatore">
+          <span id="topbarName">Player</span>
+          <span class="divider">·</span>
+          <span id="topbarRole">Nessun ruolo</span>
+          <span class="divider">·</span>
+          <span id="topbarPower">---</span>
+        </button>
+        <div class="topbar__points">
+          <span>Punti</span>
+          <strong id="topbarPoints">0</strong>
+        </div>
+        <button class="link-button" id="leaderboardLink" type="button">Leaderboard</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="screen-welcome" class="screen active" aria-labelledby="welcome-title">
+        <div class="container">
+          <p class="eyebrow">KILL BUREAUCRACY</p>
+          <h1 id="welcome-title">KILL BUREAUCRACY</h1>
+          <p class="subtitle">Un gioco narrativo per imparare a combattere la burocrazia.</p>
+          <p class="headline">JUST LANDED. YOUR MISSION BEGINS NOW.</p>
+
+          <div class="content-block">
+            <h2>Cos'è questo gioco?</h2>
+            <p>Non è un quiz. Non è una challenge.</p>
+            <p>È il tuo rituale di attivazione in Jet HR.</p>
+            <p>È il momento in cui scopri:</p>
+            <ul>
+              <li>Chi sei (il tuo ruolo, il tuo superpower)</li>
+              <li>Come giochiamo (velocità, autonomia, ownership)</li>
+              <li>Cosa combattiamo (la burocrazia)</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h2>Perché esiste?</h2>
+            <p>In Italia la burocrazia non è un dettaglio. È una catena. Rallenta. Complica. Spegne la voglia di fare impresa.</p>
+            <p>Marco e Francesco hanno fondato Jet HR per tagliarla.</p>
+            <p>Adesso tocca a te.</p>
+          </div>
+
+          <div class="content-block">
+            <h2>La vera finalità</h2>
+            <p>Questo gioco non è per passare il tempo.</p>
+            <p>È per insegnarti la cultura Jet dal primo minuto.</p>
+            <p>Ogni scelta che fai, ogni scenario che affronti, ogni superpower che scopri... ti mostra come pensiamo davvero.</p>
+            <p>Come decidiamo. Come agiamo. Come UCCIDIAMO la burocrazia.</p>
+          </div>
+
+          <div class="content-block">
+            <h2>Al termine del gioco</h2>
+            <p>Non avrai un punteggio.</p>
+            <p>Avrai il permesso ufficiale di giocare da Jet HR Warrior.</p>
+            <p>Il tuo superpower sarà attivo. La cultura Jet sarà dentro di te. E avrai imparato come si combatte davvero.</p>
+          </div>
+
+          <p class="headline">Pronto?</p>
+          <button class="primary-button" id="startBtn" type="button">DECOLLA ADESSO 🚀</button>
+        </div>
+      </section>
+
+      <section id="screen-character" class="screen" aria-labelledby="character-title">
+        <div class="container">
+          <h1 id="character-title">Scegli il tuo personaggio</h1>
+          <p class="subtitle">Seleziona il ruolo che ti rappresenta di più e inserisci il tuo nome prima di iniziare.</p>
+
+          <label class="input-label" for="playerName">Nome giocatore</label>
+          <input id="playerName" name="playerName" type="text" placeholder="Es. Giulia Rossi" autocomplete="name" />
+
+          <div class="card-grid" id="characterGrid" role="list"></div>
+
+          <button class="primary-button" id="missionBtn" type="button">INIZIA LA MISSIONE</button>
+
+          <div class="content-block">
+            <h2>🚀 GUERRIERI GIÀ ATTERRATI</h2>
+            <p>Chi ha scelto il loro superpower:</p>
+            <div class="table-wrapper" role="region" aria-label="Guerrieri già atterrati">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Personaggio</th>
+                    <th>Ruolo</th>
+                    <th>Superpower</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Alice Chiello</td>
+                    <td>Account</td>
+                    <td>🚀 ACCELERATE</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-game1" class="screen" aria-labelledby="game1-title">
+        <div class="container">
+          <h1 id="game1-title">GAME 1: SPOT THE BUREAUCRACY</h1>
+          <p class="subtitle">Quiz a risposta multipla</p>
+          <p>Ti mostreremo 5 processi aziendali. Alcuni sono essenziali. Altri sono burocrazia pura.</p>
+          <p>Tuo obiettivo? Identificare quale non serve.</p>
+          <p class="challenge">Sfida: Ogni risposta corretta = 10 punti. Velocità bonus: -5 secondi = +5 punti.</p>
+
+          <div class="timer" aria-live="polite">
+            Timer: <span id="game1Timer">00:00</span>
+          </div>
+
+          <form id="game1Form" class="quiz" aria-label="Game 1 quiz">
+            <h2>🎯 GAME 1: SPOT THE BUREAUCRACY</h2>
+
+            <fieldset>
+              <legend>Una riunione per organizzare la riunione è burocrazia?</legend>
+              <label><input type="radio" name="q1" value="SI" required />SI</label>
+              <label><input type="radio" name="q1" value="NO" />NO</label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Approvare una spesa di €50 attraverso 3 livelli gerarchici è necessario?</legend>
+              <label><input type="radio" name="q2" value="SI" required />SI</label>
+              <label><input type="radio" name="q2" value="NO" />NO</label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Un form per richiedere un form è essenziale?</legend>
+              <label><input type="radio" name="q3" value="SI" required />SI</label>
+              <label><input type="radio" name="q3" value="NO" />NO</label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Richiedere 3 firme su una stessa decisione semplice è efficiente?</legend>
+              <label><input type="radio" name="q4" value="SI" required />SI</label>
+              <label><input type="radio" name="q4" value="NO" />NO</label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Un report mensile che nessuno legge è burocrazia?</legend>
+              <label><input type="radio" name="q5" value="SI" required />SI</label>
+              <label><input type="radio" name="q5" value="NO" />NO</label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">CONFERMA RISPOSTE</button>
+          </form>
+
+          <div id="game1Recap" class="recap" hidden></div>
+        </div>
+      </section>
+
+      <section id="screen-game2" class="screen" aria-labelledby="game2-title">
+        <div class="container">
+          <h1 id="game2-title">GAME 2: FAST TRACK CHALLENGE</h1>
+          <p class="subtitle">Puzzle logico</p>
+          <p>Ti diamo un processo complicato e pieno di passaggi inutili.</p>
+          <p>Tuo compito? Trovare il percorso più veloce da A a B, eliminando le diramazioni burocratiche.</p>
+          <p class="challenge">Sfida: Risolvi il puzzle, scegli il percorso ottimale.</p>
+
+          <div class="timer" aria-live="polite">
+            Timer: <span id="game2Timer">00:00</span>
+          </div>
+
+          <div class="map" aria-label="Mappa del processo">
+            <div class="map-row">
+              <button class="node" data-node="A">START A</button>
+              <span class="connector"></span>
+              <button class="node" data-node="C">C</button>
+              <span class="connector"></span>
+              <button class="node" data-node="D">D</button>
+              <span class="connector"></span>
+              <button class="node" data-node="B">END B</button>
+            </div>
+            <div class="map-row secondary">
+              <button class="node" data-node="E">E</button>
+              <span class="connector"></span>
+              <button class="node" data-node="F">F</button>
+              <span class="connector"></span>
+              <button class="node" data-node="G">G</button>
+            </div>
+            <div class="map-row tertiary">
+              <button class="node" data-node="H">H</button>
+              <span class="connector"></span>
+              <button class="node" data-node="I">I</button>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <p>Seleziona i nodi in sequenza. Percorso ottimale: meno step possibili.</p>
+            <p class="status" id="game2Status">Percorso attuale: -</p>
+          </div>
+
+          <div id="game2Recap" class="recap" hidden></div>
+        </div>
+      </section>
+
+      <section id="screen-game3" class="screen" aria-labelledby="game3-title">
+        <div class="container">
+          <h1 id="game3-title">GAME 3: JET SPEED ESCAPE</h1>
+          <p class="subtitle">Sfida di velocità</p>
+          <p>Stai in una stanza piena di form, autorizzazioni e scartoffie.</p>
+          <p>Tuo obiettivo? Trovare l'uscita nel minor tempo possibile.</p>
+
+          <div class="hud">
+            <div>Tempo: <span id="game3Timer">30</span>s</div>
+            <div>Tentativi: <span id="game3Attempts">0</span></div>
+            <div>Comandi: ↑ / ↓</div>
+          </div>
+
+          <canvas id="runnerCanvas" width="960" height="360" aria-label="Runner Jet Speed Escape"></canvas>
+
+          <div class="mobile-controls" aria-label="Controlli mobile">
+            <button class="secondary-button" id="moveUpBtn" type="button">SU</button>
+            <button class="secondary-button" id="moveDownBtn" type="button">GIÙ</button>
+          </div>
+
+          <div class="actions">
+            <button class="secondary-button" id="retryBtn" type="button" hidden>RIPROVA</button>
+            <button class="primary-button" id="completeGame3Btn" type="button" hidden>CONTINUA</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-complete" class="screen" aria-labelledby="complete-title">
+        <div class="container">
+          <h1 id="complete-title">MISSION COMPLETE</h1>
+          <p class="subtitle">Hai completato l'onboarding Jet HR Warrior.</p>
+
+          <div class="score-card">
+            <div>
+              <h2>Totale punti</h2>
+              <p class="score" id="totalScore">0</p>
+            </div>
+            <div class="score-details">
+              <p>Game 1: <span id="scoreGame1">0</span></p>
+              <p>Game 2: <span id="scoreGame2">0</span></p>
+              <p>Game 3: <span id="scoreGame3">0</span></p>
+              <p>Personaggio: <span id="scoreRole">-</span></p>
+              <p>Superpower: <span id="scorePower">-</span></p>
+            </div>
+          </div>
+
+          <button class="primary-button" id="saveScoreBtn" type="button">SALVA RISULTATO</button>
+
+          <div class="leaderboard" aria-label="Leaderboard">
+            <div class="leaderboard__header">
+              <h2>Leaderboard</h2>
+              <button class="link-button" id="resetLeaderboardBtn" type="button">Reset leaderboard</button>
+            </div>
+            <ol id="leaderboardList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-leaderboard" class="screen" aria-labelledby="leaderboard-title">
+        <div class="container">
+          <h1 id="leaderboard-title">Leaderboard</h1>
+          <p class="subtitle">Top 10 guerrieri Jet HR.</p>
+          <ol id="leaderboardStandalone"></ol>
+          <button class="secondary-button" id="backFromLeaderboard" type="button">Torna al gioco</button>
+        </div>
+      </section>
+
+      <section id="screen-settings" class="screen" aria-labelledby="settings-title">
+        <div class="container">
+          <h1 id="settings-title">Impostazioni</h1>
+          <label class="input-label" for="settingsName">Nome giocatore</label>
+          <input id="settingsName" type="text" />
+          <button class="primary-button" id="saveSettingsBtn" type="button">Salva</button>
+          <button class="secondary-button" id="backSettingsBtn" type="button">Indietro</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
